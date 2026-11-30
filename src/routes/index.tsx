@@ -1,23 +1,281 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState, type FormEvent } from "react";
+import {
+  Leaf, Menu, X, ArrowRight, Droplets, Flame, Trash2, Wind, Recycle, Bike, Lightbulb,
+  ShoppingBasket, TreePine, Sprout, CheckCircle2, Mail, Camera, PlayCircle, Users, ChevronDown, Globe2,
+} from "lucide-react";
+import hero from "../assets/hero-forest.jpg";
+import planting from "../assets/planting.jpg";
+import ocean from "../assets/ocean.jpg";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "EcoViva – O futuro começa com a preservação" },
+      { name: "description", content: "Entenda os problemas ambientais, aprenda práticas sustentáveis e assuma seu compromisso com o planeta." },
+      { property: "og:title", content: "EcoViva – O futuro começa com a preservação" },
+      { property: "og:description", content: "Conscientização ambiental e atitudes sustentáveis para um planeta mais saudável." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const nav = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#problemas", label: "Problemas" },
+  { href: "#praticas", label: "Práticas" },
+  { href: "#pegada", label: "Sua pegada" },
+  { href: "#faq", label: "Dúvidas" },
+];
+
+const problems = [
+  { icon: Flame, title: "Desmatamento", text: "Milhões de hectares de florestas são perdidos todos os anos, ameaçando a biodiversidade e o clima." },
+  { icon: Trash2, title: "Poluição plástica", text: "Cerca de 11 milhões de toneladas de plástico chegam aos oceanos por ano." },
+  { icon: Droplets, title: "Escassez de água", text: "Bilhões de pessoas vivem em regiões com estresse hídrico severo." },
+  { icon: Wind, title: "Mudanças climáticas", text: "A emissão de gases de efeito estufa intensifica secas, enchentes e ondas de calor." },
+];
+
+const practices = [
+  { icon: Recycle, title: "Separe e recicle", text: "Divida o lixo em orgânico e reciclável. Lave embalagens antes do descarte." },
+  { icon: Droplets, title: "Economize água", text: "Banhos de até 5 minutos e torneira fechada ao escovar os dentes fazem diferença." },
+  { icon: Lightbulb, title: "Energia consciente", text: "Use lâmpadas LED, desligue aparelhos da tomada e aproveite a luz natural." },
+  { icon: Bike, title: "Mobilidade verde", text: "Prefira caminhar, pedalar ou usar transporte público em trajetos curtos." },
+  { icon: ShoppingBasket, title: "Consumo responsável", text: "Leve sua sacola, evite descartáveis e prefira produtos locais." },
+  { icon: TreePine, title: "Plante e cuide", text: "Árvores filtram o ar, regulam a temperatura e abrigam a fauna local." },
+];
+
+const faqs = [
+  { q: "Pequenas atitudes realmente fazem diferença?", a: "Sim. Somadas, as escolhas de milhões de pessoas reduzem resíduos, emissões e consumo de recursos de forma significativa." },
+  { q: "Por onde começar a viver de forma mais sustentável?", a: "Comece pelo que é mais simples: reduzir descartáveis, economizar água e energia e separar o lixo. Depois, avance aos poucos." },
+  { q: "Como envolver minha escola ou comunidade?", a: "Organize mutirões de limpeza, hortas comunitárias e rodas de conversa. Assine nosso compromisso e compartilhe com seu grupo." },
+];
+
+const habits = [
+  { id: "carro", label: "Uso carro todos os dias", points: 3 },
+  { id: "carne", label: "Como carne vermelha quase todo dia", points: 2 },
+  { id: "plastico", label: "Uso muitos descartáveis", points: 2 },
+  { id: "banho", label: "Tomo banhos de mais de 10 min", points: 1 },
+  { id: "luz", label: "Deixo aparelhos ligados sem uso", points: 1 },
+];
+
 function Index() {
+  const [open, setOpen] = useState(false);
+  const [faq, setFaq] = useState<number | null>(0);
+  const [checked, setChecked] = useState<string[]>([]);
+  const [sent, setSent] = useState(false);
+
+  const score = habits.filter((h) => checked.includes(h.id)).reduce((s, h) => s + h.points, 0);
+  const level = score <= 2 ? { t: "Pegada leve", d: "Ótimo! Você já tem hábitos sustentáveis. Continue inspirando outras pessoas." }
+    : score <= 5 ? { t: "Pegada moderada", d: "Bom caminho! Escolha um hábito para mudar esta semana." }
+    : { t: "Pegada alta", d: "Há muito espaço para melhorar. Confira nossas práticas e comece hoje." };
+
+  const submit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); setSent(true); };
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Pular para o conteúdo</a>
+
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+          <a href="#inicio" className="flex items-center gap-2 font-display text-xl font-bold text-primary">
+            <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground"><Leaf className="size-5" aria-hidden /></span>
+            EcoViva
+          </a>
+          <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
+            {nav.map((n) => <a key={n.href} href={n.href} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">{n.label}</a>)}
+            <a href="#compromisso" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition hover:bg-primary/90">Faça parte</a>
+          </nav>
+          <button className="grid size-10 place-items-center rounded-full md:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
+        {open && (
+          <nav aria-label="Menu móvel" className="border-t border-border bg-background px-5 py-4 md:hidden">
+            {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 font-medium">{n.label}</a>)}
+            <a href="#compromisso" onClick={() => setOpen(false)} className="mt-2 block rounded-full bg-primary py-3 text-center font-semibold text-primary-foreground">Faça parte</a>
+          </nav>
+        )}
+      </header>
+
+      <main id="conteudo">
+        <section id="inicio" className="relative flex min-h-[92vh] items-center overflow-hidden">
+          <img src={hero} alt="Vista aérea de floresta tropical com rio ao pôr do sol" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+          <div className="bg-hero-overlay absolute inset-0" />
+          <div className="relative mx-auto w-full max-w-6xl px-5 pt-24 pb-16 text-deep-foreground">
+            <span className="inline-flex items-center gap-2 rounded-full border border-deep-foreground/30 bg-deep-foreground/10 px-4 py-1.5 text-sm backdrop-blur-sm"><Globe2 className="size-4" aria-hidden /> Movimento pela preservação</span>
+            <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.05] font-bold md:text-7xl">O futuro começa com a <span className="text-accent">preservação</span>.</h1>
+            <p className="mt-6 max-w-xl text-lg text-deep-foreground/85 md:text-xl">Entenda os desafios do nosso planeta, aprenda práticas sustentáveis e transforme pequenas atitudes em grandes mudanças.</p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#compromisso" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground shadow-soft transition hover:-translate-y-0.5">Assumir meu compromisso <ArrowRight className="size-5" aria-hidden /></a>
+              <a href="#problemas" className="inline-flex items-center justify-center rounded-full border border-deep-foreground/40 px-7 py-4 font-semibold transition hover:bg-deep-foreground/10">Conhecer os desafios</a>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Números" className="bg-deep text-deep-foreground">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-12 md:grid-cols-4">
+            {[["10 mi", "hectares de floresta perdidos por ano"], ["11 mi t", "de plástico nos oceanos anualmente"], ["2 bi", "pessoas sem água potável segura"], ["1,1 °C", "de aquecimento global desde 1850"]].map(([n, l]) => (
+              <div key={n}><p className="font-display text-4xl font-bold text-accent">{n}</p><p className="mt-1 text-sm text-deep-foreground/75">{l}</p></div>
+            ))}
+          </div>
+        </section>
+
+        <section id="sobre" className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 md:grid-cols-2">
+          <img src={planting} alt="Mãos plantando uma muda de árvore" width={1024} height={1024} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
+          <div>
+            <p className="text-sm font-semibold tracking-widest text-primary uppercase">Sobre o EcoViva</p>
+            <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">Conscientizar para transformar</h2>
+            <p className="mt-5 text-lg text-muted-foreground">O EcoViva nasceu para aproximar as pessoas da causa ambiental. Reunimos informação confiável, dicas práticas e caminhos para que cada um faça sua parte.</p>
+            <ul className="mt-6 space-y-3">
+              {["Informação clara sobre os problemas ambientais", "Práticas sustentáveis para o dia a dia", "Incentivo à ação coletiva e comunitária"].map((i) => (
+                <li key={i} className="flex gap-3"><CheckCircle2 className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />{i}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="problemas" className="bg-secondary py-24">
+          <div className="mx-auto max-w-6xl px-5">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold tracking-widest text-primary uppercase">Desafios ambientais</p>
+              <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">O que ameaça o nosso planeta</h2>
+            </div>
+            <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+              <div className="relative overflow-hidden rounded-3xl">
+                <img src={ocean} alt="Praia com lixo plástico acumulado" width={1024} height={1024} loading="lazy" className="size-full min-h-80 object-cover" />
+                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-deep to-transparent p-6 text-deep-foreground">
+                  <p className="font-display text-2xl font-bold">Cada resíduo conta</p>
+                  <p className="text-sm text-deep-foreground/80">O plástico pode levar até 400 anos para se decompor.</p>
+                </div>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {problems.map(({ icon: I, title, text }) => (
+                  <article key={title} className="rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:shadow-soft">
+                    <span className="grid size-12 place-items-center rounded-xl bg-primary/10 text-primary"><I className="size-6" aria-hidden /></span>
+                    <h3 className="mt-4 text-lg font-semibold">{title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="praticas" className="mx-auto max-w-6xl px-5 py-24">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-semibold tracking-widest text-primary uppercase">Práticas sustentáveis</p>
+            <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">Atitudes simples, impacto real</h2>
+            <p className="mt-4 text-lg text-muted-foreground">Seis hábitos que você pode começar hoje mesmo.</p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {practices.map(({ icon: I, title, text }, i) => (
+              <article key={title} className="group rounded-2xl border border-border bg-card p-7 transition hover:border-primary/40 hover:shadow-soft">
+                <div className="flex items-center justify-between">
+                  <span className="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground"><I className="size-6" aria-hidden /></span>
+                  <span className="font-display text-3xl font-bold text-border">0{i + 1}</span>
+                </div>
+                <h3 className="mt-5 text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-muted-foreground">{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="pegada" className="bg-deep py-24 text-deep-foreground">
+          <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
+            <div>
+              <p className="text-sm font-semibold tracking-widest text-accent uppercase">Teste rápido</p>
+              <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">Qual é a sua pegada ambiental?</h2>
+              <p className="mt-4 text-lg text-deep-foreground/80">Marque os hábitos que fazem parte da sua rotina e descubra seu impacto.</p>
+              <fieldset className="mt-8 space-y-3">
+                <legend className="sr-only">Seus hábitos</legend>
+                {habits.map((h) => (
+                  <label key={h.id} className="flex cursor-pointer items-center gap-3 rounded-xl border border-deep-foreground/20 p-4 transition hover:bg-deep-foreground/5 has-checked:border-accent has-checked:bg-deep-foreground/10">
+                    <input type="checkbox" className="size-5 accent-(--accent)" checked={checked.includes(h.id)} onChange={(e) => setChecked(e.target.checked ? [...checked, h.id] : checked.filter((c) => c !== h.id))} />
+                    {h.label}
+                  </label>
+                ))}
+              </fieldset>
+            </div>
+            <div className="flex flex-col justify-center rounded-3xl bg-deep-foreground/10 p-8 md:p-10" aria-live="polite">
+              <Sprout className="size-12 text-accent" aria-hidden />
+              <p className="mt-6 text-sm text-deep-foreground/70">Seu resultado</p>
+              <p className="font-display text-4xl font-bold">{level.t}</p>
+              <div className="mt-5 h-3 overflow-hidden rounded-full bg-deep-foreground/15">
+                <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${(score / 9) * 100}%` }} />
+              </div>
+              <p className="mt-5 text-deep-foreground/85">{level.d}</p>
+              <a href="#praticas" className="mt-6 inline-flex items-center gap-2 font-semibold text-accent hover:underline">Ver práticas sustentáveis <ArrowRight className="size-4" aria-hidden /></a>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" className="mx-auto max-w-3xl px-5 py-24">
+          <h2 className="text-center font-display text-4xl font-bold md:text-5xl">Dúvidas frequentes</h2>
+          <div className="mt-10 space-y-3">
+            {faqs.map((f, i) => (
+              <div key={f.q} className="rounded-2xl border border-border bg-card">
+                <button className="flex w-full items-center justify-between gap-4 p-5 text-left font-semibold" aria-expanded={faq === i} onClick={() => setFaq(faq === i ? null : i)}>
+                  {f.q}<ChevronDown className={`size-5 shrink-0 text-primary transition-transform ${faq === i ? "rotate-180" : ""}`} aria-hidden />
+                </button>
+                {faq === i && <p className="px-5 pb-5 text-muted-foreground">{f.a}</p>}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="compromisso" className="px-5 pb-24">
+          <div className="mx-auto max-w-6xl rounded-[2rem] bg-linear-to-br from-primary to-primary-glow p-8 text-primary-foreground shadow-soft md:p-14">
+            <div className="grid items-center gap-10 md:grid-cols-2">
+              <div>
+                <h2 className="font-display text-4xl font-bold md:text-5xl">Assuma seu compromisso com o planeta</h2>
+                <p className="mt-4 text-lg text-primary-foreground/85">Receba dicas mensais, desafios sustentáveis e novidades do movimento EcoViva.</p>
+              </div>
+              {sent ? (
+                <div className="rounded-2xl bg-background p-8 text-center text-foreground" role="status">
+                  <CheckCircle2 className="mx-auto size-12 text-primary" aria-hidden />
+                  <p className="mt-4 font-display text-2xl font-bold">Obrigado por fazer parte!</p>
+                  <p className="mt-2 text-muted-foreground">Seu compromisso foi registrado. Juntos, preservamos o futuro.</p>
+                </div>
+              ) : (
+                <form onSubmit={submit} className="space-y-3 rounded-2xl bg-background p-6 text-foreground">
+                  <label htmlFor="nome" className="text-sm font-medium">Nome</label>
+                  <input id="nome" required className="w-full rounded-xl border border-input px-4 py-3 outline-hidden focus:ring-3 focus:ring-ring/40" placeholder="Seu nome" />
+                  <label htmlFor="email" className="block text-sm font-medium">E-mail</label>
+                  <input id="email" type="email" required className="w-full rounded-xl border border-input px-4 py-3 outline-hidden focus:ring-3 focus:ring-ring/40" placeholder="voce@email.com" />
+                  <button type="submit" className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-semibold text-primary-foreground transition hover:bg-primary/90">Quero fazer parte <ArrowRight className="size-5" aria-hidden /></button>
+                </form>
+              )}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="bg-deep text-deep-foreground">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
+          <div className="md:col-span-2">
+            <p className="flex items-center gap-2 font-display text-2xl font-bold"><Leaf className="size-6 text-accent" aria-hidden /> EcoViva</p>
+            <p className="mt-3 max-w-sm text-deep-foreground/75">O futuro começa com a preservação. Informação e ação por um planeta mais saudável.</p>
+          </div>
+          <div>
+            <p className="font-semibold">Navegação</p>
+            <ul className="mt-3 space-y-2 text-deep-foreground/75">{nav.map((n) => <li key={n.href}><a href={n.href} className="hover:text-accent">{n.label}</a></li>)}</ul>
+          </div>
+          <div>
+            <p className="font-semibold">Contato</p>
+            <a href="mailto:contato@ecoviva.org" className="mt-3 flex items-center gap-2 text-deep-foreground/75 hover:text-accent"><Mail className="size-4" aria-hidden /> contato@ecoviva.org</a>
+            <div className="mt-4 flex gap-3">
+              {[[Camera, "Instagram", "https://instagram.com"], [PlayCircle, "YouTube", "https://youtube.com"], [Users, "LinkedIn", "https://linkedin.com"]].map(([I, l, u]) => {
+                const Icon = I as typeof Leaf;
+                return <a key={l as string} href={u as string} target="_blank" rel="noreferrer" aria-label={l as string} className="grid size-10 place-items-center rounded-full bg-deep-foreground/10 hover:bg-accent hover:text-accent-foreground"><Icon className="size-5" /></a>;
+              })}
+            </div>
+          </div>
+        </div>
+        <p className="border-t border-deep-foreground/10 py-6 text-center text-sm text-deep-foreground/60">© 2026 EcoViva. Todos os direitos reservados.</p>
+      </footer>
     </div>
   );
 }
