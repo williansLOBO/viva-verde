@@ -83,8 +83,8 @@ function Index() {
             <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground"><Leaf className="size-5" aria-hidden /></span>
             EcoViva
           </a>
-          <nav aria-label="Principal" className="hidden items-center gap-7 md:flex">
-            {nav.map((n) => <a key={n.href} href={n.href} className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary">{n.label}</a>)}
+          <nav aria-label="Principal" className="hidden items-center gap-10 md:flex">
+            {nav.map((n) => <a key={n.href} href={n.href} className="text-base font-medium tracking-wide text-muted-foreground transition-colors hover:text-primary">{n.label}</a>)}
             <a href="#compromisso" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition hover:bg-primary/90">Faça parte</a>
           </nav>
           <button className="grid size-10 place-items-center rounded-full md:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
