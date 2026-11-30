@@ -114,10 +114,10 @@ function Index() {
       </header>
 
       <main id="conteudo">
-        <section id="inicio" className="relative flex min-h-[92vh] items-center overflow-hidden">
+        <section id="inicio" className="relative flex min-h-[calc(100svh-9rem)] items-center overflow-hidden">
           <img src={hero} alt="Vista aérea de floresta tropical com rio ao pôr do sol" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
           <div className="bg-hero-overlay absolute inset-0" />
-          <div className="relative mx-auto w-full max-w-6xl px-5 pt-32 pb-16 text-deep-foreground lg:pt-36">
+          <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-12 text-deep-foreground lg:pt-32">
             <span className="inline-flex items-center gap-2 rounded-full border border-deep-foreground/30 bg-deep-foreground/10 px-4 py-1.5 text-sm backdrop-blur-sm"><Globe2 className="size-4" aria-hidden /> Movimento pela preservação</span>
             <h1 className="mt-6 max-w-3xl font-display text-4xl leading-[1.08] font-bold sm:text-5xl md:text-6xl lg:text-7xl">O futuro começa com a <span className="text-accent">preservação</span>.</h1>
             <p className="mt-6 max-w-xl text-lg text-deep-foreground/85 md:text-xl">Entenda os desafios do nosso planeta, aprenda práticas sustentáveis e transforme pequenas atitudes em grandes mudanças.</p>
@@ -129,7 +129,7 @@ function Index() {
         </section>
 
         <section aria-label="Números" className="bg-deep text-deep-foreground">
-          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-12 md:grid-cols-4">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-8 md:grid-cols-4">
             {[["10 mi", "hectares de floresta perdidos por ano"], ["11 mi t", "de plástico nos oceanos anualmente"], ["2 bi", "pessoas sem água potável segura"], ["1,1 °C", "de aquecimento global desde 1850"]].map(([n, l]) => (
               <div key={n}><p className="font-display text-3xl font-bold text-accent sm:text-4xl">{n}</p><p className="mt-1 text-sm text-deep-foreground/75">{l}</p></div>
             ))}
