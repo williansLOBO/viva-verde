@@ -152,6 +152,7 @@ function Index() {
           </div>
         </section>
 
+        <div aria-hidden className="h-20 bg-linear-to-b from-background to-secondary sm:h-28" />
         <section id="problemas" className="bg-secondary py-24">
           <div className="mx-auto max-w-6xl px-5">
             <div className="max-w-2xl">
@@ -179,6 +180,7 @@ function Index() {
           </div>
         </section>
 
+        <div aria-hidden className="h-20 bg-linear-to-b from-secondary to-background sm:h-28" />
         <section id="praticas" className="mx-auto max-w-6xl px-5 py-24">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-semibold tracking-widest text-primary uppercase">Práticas sustentáveis</p>
@@ -199,6 +201,7 @@ function Index() {
           </div>
         </section>
 
+        <div aria-hidden className="h-20 bg-linear-to-b from-background to-deep sm:h-28" />
         <section id="pegada" className="bg-deep py-24 text-deep-foreground">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
             <div>
@@ -228,6 +231,7 @@ function Index() {
           </div>
         </section>
 
+        <div aria-hidden className="h-20 bg-linear-to-b from-deep to-background sm:h-28" />
         <section id="faq" className="mx-auto max-w-3xl px-5 py-24">
           <h2 className="text-center font-display text-3xl font-bold sm:text-4xl md:text-5xl">Dúvidas frequentes</h2>
           <div className="mt-10 space-y-3">
@@ -269,6 +273,7 @@ function Index() {
         </section>
       </main>
 
+      <div aria-hidden className="h-20 bg-linear-to-b from-background to-deep sm:h-28" />
       <footer className="bg-deep text-deep-foreground">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2">
