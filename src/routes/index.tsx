@@ -120,7 +120,7 @@ function Index() {
           <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-12 text-deep-foreground lg:pt-32">
             <span className="inline-flex items-center gap-2 rounded-full border border-deep-foreground/30 bg-deep-foreground/10 px-4 py-1.5 text-sm backdrop-blur-sm"><Globe2 className="size-4" aria-hidden /> Movimento pela preservação</span>
             <h1 className="mt-6 max-w-3xl font-display text-4xl leading-[1.08] font-bold sm:text-5xl md:text-6xl lg:text-7xl">O futuro começa com a <span className="text-accent">preservação</span>.</h1>
-            <p className="mt-6 max-w-xl text-lg text-deep-foreground/85 md:text-xl">Entenda os desafios do nosso planeta, aprenda práticas sustentáveis e transforme pequenas atitudes em grandes mudanças.</p>
+            <p className="mt-6 max-w-3xl text-xl leading-relaxed text-deep-foreground/90 md:text-2xl">Entenda os desafios do nosso planeta, aprenda práticas sustentáveis e transforme pequenas atitudes em grandes mudanças.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="#compromisso" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground shadow-soft transition hover:-translate-y-0.5">Assumir meu compromisso <ArrowRight className="size-5" aria-hidden /></a>
               <a href="#problemas" className="inline-flex items-center justify-center rounded-full border border-deep-foreground/40 px-7 py-4 font-semibold transition hover:bg-deep-foreground/10">Conhecer os desafios</a>
