@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   Leaf, Menu, X, ArrowRight, Droplets, Flame, Trash2, Wind, Recycle, Bike, Lightbulb,
   ShoppingBasket, TreePine, Sprout, CheckCircle2, Mail, Camera, PlayCircle, Users, ChevronDown, Globe2,
@@ -62,6 +62,14 @@ const habits = [
 
 function Index() {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const onMq = () => { if (mq.matches) setOpen(false); };
+    window.addEventListener("keydown", onKey); mq.addEventListener("change", onMq);
+    return () => { window.removeEventListener("keydown", onKey); mq.removeEventListener("change", onMq); };
+  }, [open]);
   const [faq, setFaq] = useState<number | null>(0);
   const [checked, setChecked] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
@@ -74,27 +82,33 @@ function Index() {
   const submit = (e: FormEvent<HTMLFormElement>) => { e.preventDefault(); setSent(true); };
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Pular para o conteúdo</a>
 
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <a href="#inicio" className="flex items-center gap-2 font-display text-xl font-bold text-primary">
-            <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground"><Leaf className="size-5" aria-hidden /></span>
-            EcoViva
+      <header className="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/85 shadow-xs backdrop-blur-md">
+        <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-22">
+          <a href="#inicio" className="flex shrink-0 items-center gap-3" aria-label="EcoViva – início">
+            <span className="grid size-11 place-items-center rounded-2xl bg-linear-to-br from-primary to-primary-glow text-primary-foreground shadow-soft lg:size-12"><Leaf className="size-6 lg:size-7" aria-hidden /></span>
+            <span className="font-display text-2xl leading-none font-bold tracking-tight text-primary lg:text-3xl">Eco<span className="text-primary-glow">Viva</span></span>
           </a>
-          <nav aria-label="Principal" className="hidden items-center gap-10 md:flex">
-            {nav.map((n) => <a key={n.href} href={n.href} className="text-base font-medium tracking-wide text-muted-foreground transition-colors hover:text-primary">{n.label}</a>)}
-            <a href="#compromisso" className="rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground shadow-soft transition hover:bg-primary/90">Faça parte</a>
+          <nav aria-label="Principal" className="hidden flex-1 items-center justify-end gap-2 lg:flex xl:gap-4">
+            <ul className="flex flex-1 items-center justify-evenly">
+              {nav.map((n) => (
+                <li key={n.href}><a href={n.href} className="relative px-3 py-2 text-[1.0625rem] font-medium tracking-wide text-foreground/80 transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform hover:text-primary hover:after:scale-x-100 xl:text-lg">{n.label}</a></li>
+              ))}
+            </ul>
+            <a href="#compromisso" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground shadow-soft transition hover:-translate-y-0.5 hover:bg-primary/90">Faça parte <ArrowRight className="size-4" aria-hidden /></a>
           </nav>
-          <button className="grid size-10 place-items-center rounded-full md:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
+          <button className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-card text-primary lg:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="menu-movel" onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>
         </div>
         {open && (
-          <nav aria-label="Menu móvel" className="border-t border-border bg-background px-5 py-4 md:hidden">
-            {nav.map((n) => <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 font-medium">{n.label}</a>)}
-            <a href="#compromisso" onClick={() => setOpen(false)} className="mt-2 block rounded-full bg-primary py-3 text-center font-semibold text-primary-foreground">Faça parte</a>
+          <nav id="menu-movel" aria-label="Menu móvel" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background px-5 pt-2 pb-6 sm:px-8 lg:hidden">
+            <ul className="divide-y divide-border">
+              {nav.map((n) => <li key={n.href}><a href={n.href} onClick={() => setOpen(false)} className="block py-4 text-lg font-medium tracking-wide hover:text-primary">{n.label}</a></li>)}
+            </ul>
+            <a href="#compromisso" onClick={() => setOpen(false)} className="mt-4 flex h-13 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground">Faça parte <ArrowRight className="size-5" aria-hidden /></a>
           </nav>
         )}
       </header>
@@ -103,9 +117,9 @@ function Index() {
         <section id="inicio" className="relative flex min-h-[92vh] items-center overflow-hidden">
           <img src={hero} alt="Vista aérea de floresta tropical com rio ao pôr do sol" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
           <div className="bg-hero-overlay absolute inset-0" />
-          <div className="relative mx-auto w-full max-w-6xl px-5 pt-24 pb-16 text-deep-foreground">
+          <div className="relative mx-auto w-full max-w-6xl px-5 pt-32 pb-16 text-deep-foreground lg:pt-36">
             <span className="inline-flex items-center gap-2 rounded-full border border-deep-foreground/30 bg-deep-foreground/10 px-4 py-1.5 text-sm backdrop-blur-sm"><Globe2 className="size-4" aria-hidden /> Movimento pela preservação</span>
-            <h1 className="mt-6 max-w-3xl font-display text-5xl leading-[1.05] font-bold md:text-7xl">O futuro começa com a <span className="text-accent">preservação</span>.</h1>
+            <h1 className="mt-6 max-w-3xl font-display text-4xl leading-[1.08] font-bold sm:text-5xl md:text-6xl lg:text-7xl">O futuro começa com a <span className="text-accent">preservação</span>.</h1>
             <p className="mt-6 max-w-xl text-lg text-deep-foreground/85 md:text-xl">Entenda os desafios do nosso planeta, aprenda práticas sustentáveis e transforme pequenas atitudes em grandes mudanças.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="#compromisso" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground shadow-soft transition hover:-translate-y-0.5">Assumir meu compromisso <ArrowRight className="size-5" aria-hidden /></a>
@@ -117,7 +131,7 @@ function Index() {
         <section aria-label="Números" className="bg-deep text-deep-foreground">
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-8 px-5 py-12 md:grid-cols-4">
             {[["10 mi", "hectares de floresta perdidos por ano"], ["11 mi t", "de plástico nos oceanos anualmente"], ["2 bi", "pessoas sem água potável segura"], ["1,1 °C", "de aquecimento global desde 1850"]].map(([n, l]) => (
-              <div key={n}><p className="font-display text-4xl font-bold text-accent">{n}</p><p className="mt-1 text-sm text-deep-foreground/75">{l}</p></div>
+              <div key={n}><p className="font-display text-3xl font-bold text-accent sm:text-4xl">{n}</p><p className="mt-1 text-sm text-deep-foreground/75">{l}</p></div>
             ))}
           </div>
         </section>
@@ -126,7 +140,7 @@ function Index() {
           <img src={planting} alt="Mãos plantando uma muda de árvore" width={1024} height={1024} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
           <div>
             <p className="text-sm font-semibold tracking-widest text-primary uppercase">Sobre o EcoViva</p>
-            <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">Conscientizar para transformar</h2>
+            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl md:text-5xl">Conscientizar para transformar</h2>
             <p className="mt-5 text-lg text-muted-foreground">O EcoViva nasceu para aproximar as pessoas da causa ambiental. Reunimos informação confiável, dicas práticas e caminhos para que cada um faça sua parte.</p>
             <ul className="mt-6 space-y-3">
               {["Informação clara sobre os problemas ambientais", "Práticas sustentáveis para o dia a dia", "Incentivo à ação coletiva e comunitária"].map((i) => (
@@ -140,7 +154,7 @@ function Index() {
           <div className="mx-auto max-w-6xl px-5">
             <div className="max-w-2xl">
               <p className="text-sm font-semibold tracking-widest text-primary uppercase">Desafios ambientais</p>
-              <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">O que ameaça o nosso planeta</h2>
+              <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl md:text-5xl">O que ameaça o nosso planeta</h2>
             </div>
             <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
               <div className="relative overflow-hidden rounded-3xl">
@@ -166,7 +180,7 @@ function Index() {
         <section id="praticas" className="mx-auto max-w-6xl px-5 py-24">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-semibold tracking-widest text-primary uppercase">Práticas sustentáveis</p>
-            <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">Atitudes simples, impacto real</h2>
+            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl md:text-5xl">Atitudes simples, impacto real</h2>
             <p className="mt-4 text-lg text-muted-foreground">Seis hábitos que você pode começar hoje mesmo.</p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -187,7 +201,7 @@ function Index() {
           <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
             <div>
               <p className="text-sm font-semibold tracking-widest text-accent uppercase">Teste rápido</p>
-              <h2 className="mt-3 font-display text-4xl font-bold md:text-5xl">Qual é a sua pegada ambiental?</h2>
+              <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl md:text-5xl">Qual é a sua pegada ambiental?</h2>
               <p className="mt-4 text-lg text-deep-foreground/80">Marque os hábitos que fazem parte da sua rotina e descubra seu impacto.</p>
               <fieldset className="mt-8 space-y-3">
                 <legend className="sr-only">Seus hábitos</legend>
@@ -213,7 +227,7 @@ function Index() {
         </section>
 
         <section id="faq" className="mx-auto max-w-3xl px-5 py-24">
-          <h2 className="text-center font-display text-4xl font-bold md:text-5xl">Dúvidas frequentes</h2>
+          <h2 className="text-center font-display text-3xl font-bold sm:text-4xl md:text-5xl">Dúvidas frequentes</h2>
           <div className="mt-10 space-y-3">
             {faqs.map((f, i) => (
               <div key={f.q} className="rounded-2xl border border-border bg-card">
@@ -230,7 +244,7 @@ function Index() {
           <div className="mx-auto max-w-6xl rounded-[2rem] bg-linear-to-br from-primary to-primary-glow p-8 text-primary-foreground shadow-soft md:p-14">
             <div className="grid items-center gap-10 md:grid-cols-2">
               <div>
-                <h2 className="font-display text-4xl font-bold md:text-5xl">Assuma seu compromisso com o planeta</h2>
+                <h2 className="font-display text-3xl font-bold sm:text-4xl md:text-5xl">Assuma seu compromisso com o planeta</h2>
                 <p className="mt-4 text-lg text-primary-foreground/85">Receba dicas mensais, desafios sustentáveis e novidades do movimento EcoViva.</p>
               </div>
               {sent ? (
@@ -254,8 +268,8 @@ function Index() {
       </main>
 
       <footer className="bg-deep text-deep-foreground">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-4">
-          <div className="md:col-span-2">
+        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="sm:col-span-2">
             <p className="flex items-center gap-2 font-display text-2xl font-bold"><Leaf className="size-6 text-accent" aria-hidden /> EcoViva</p>
             <p className="mt-3 max-w-sm text-deep-foreground/75">O futuro começa com a preservação. Informação e ação por um planeta mais saudável.</p>
           </div>
