@@ -286,7 +286,7 @@ function Index() {
           </div>
           <div>
             <p className="font-semibold">Contato</p>
-            <a href="mailto:contato@ecoviva.org" className="mt-3 flex items-center gap-2 text-deep-foreground/75 hover:text-accent"><Mail className="size-4" aria-hidden /> contato@ecoviva.org</a>
+            <a href="mailto:willianslimadematos9@gmail.com" className="mt-3 flex items-center gap-2 text-deep-foreground/75 hover:text-accent"><Mail className="size-4" aria-hidden /> willianslimadematos9@gmail.com</a>
             <div className="mt-4 flex gap-3">
               {[[Camera, "Instagram", "https://instagram.com"], [PlayCircle, "YouTube", "https://youtube.com"], [Users, "LinkedIn", "https://linkedin.com"]].map(([I, l, u]) => {
                 const Icon = I as typeof Leaf;
