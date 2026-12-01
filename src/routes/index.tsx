@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { initAnimatedCounters } from "@/lib/animated-counters";
 import {
   Leaf, Menu, X, ArrowRight, Droplets, Flame, Trash2, Wind, Recycle, Bike, Lightbulb,
   ShoppingBasket, TreePine, Sprout, CheckCircle2, Mail, Camera, PlayCircle, Users, ChevronDown, Globe2,
@@ -61,6 +62,11 @@ const habits = [
 ];
 
 function Index() {
+  const statisticsRef = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = statisticsRef.current;
+    return section ? initAnimatedCounters(section) : undefined;
+  }, []);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
@@ -128,10 +134,21 @@ function Index() {
           </div>
         </section>
 
-        <section aria-label="Números" className="bg-deep text-deep-foreground">
+        <section ref={statisticsRef} aria-label="Números" className="bg-deep text-deep-foreground" data-animated-counters>
           <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-5 py-8 md:grid-cols-4">
-            {[["10 mi", "hectares de floresta perdidos por ano"], ["11 mi t", "de plástico nos oceanos anualmente"], ["2 bi", "pessoas sem água potável segura"], ["1,1 °C", "de aquecimento global desde 1850"]].map(([n, l]) => (
-              <div key={n}><p className="font-display text-3xl font-bold text-accent sm:text-4xl">{n}</p><p className="mt-1 text-sm text-deep-foreground/75">{l}</p></div>
+            {[
+              { value: 10, suffix: "mi", decimals: 0, description: "hectares de floresta perdidos por ano" },
+              { value: 11, suffix: "mi t", decimals: 0, description: "de plástico nos oceanos anualmente" },
+              { value: 2, suffix: "bi", decimals: 0, description: "pessoas sem água potável segura" },
+              { value: 1.1, suffix: "°C", decimals: 1, description: "de aquecimento global desde 1850" },
+            ].map(({ value, suffix, decimals, description }) => (
+              <div key={suffix}>
+                <p className="statistics-number font-display text-3xl font-bold text-accent sm:text-4xl">
+                  <span className="sr-only">{value.toLocaleString("pt-BR")} {suffix}</span>
+                  <span aria-hidden="true"><span data-counter-value={value} data-counter-decimals={decimals}>{value.toLocaleString("pt-BR", { minimumFractionDigits: decimals })}</span> {suffix}</span>
+                </p>
+                <p className="mt-1 text-sm text-deep-foreground/75">{description}</p>
+              </div>
             ))}
           </div>
         </section>

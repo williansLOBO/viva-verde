@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep statistics animation in the shared DOM controller so the React page and standalone JavaScript export use the same one-shot visibility behavior.
