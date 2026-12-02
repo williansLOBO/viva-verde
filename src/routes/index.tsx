@@ -2,12 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { initAnimatedCounters } from "@/lib/animated-counters";
 import {
-  Leaf, Menu, X, ArrowRight, Droplets, Flame, Trash2, Wind, Recycle, Bike, Lightbulb,
+  Leaf, Menu, X, ArrowRight, Droplets, Flame, Trash2, Factory, Recycle, Bike, Lightbulb,
   ShoppingBasket, TreePine, Sprout, CheckCircle2, Mail, Camera, PlayCircle, Users, ChevronDown, Globe2,
 } from "lucide-react";
-import hero from "../assets/hero-forest.jpg";
+import hero from "../assets/hero-misty.jpg";
+import smoke from "../assets/smoke.jpg";
+import water from "../assets/water.jpg";
+import plastic from "../assets/plastic.jpg";
+import aerial from "../assets/aerial.jpg";
 import planting from "../assets/planting.jpg";
-import ocean from "../assets/ocean.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -32,10 +35,11 @@ const nav = [
 ];
 
 const problems = [
-  { icon: Flame, title: "Desmatamento", text: "Milhões de hectares de florestas são perdidos todos os anos, ameaçando a biodiversidade e o clima." },
-  { icon: Trash2, title: "Poluição plástica", text: "Cerca de 11 milhões de toneladas de plástico chegam aos oceanos por ano." },
-  { icon: Droplets, title: "Escassez de água", text: "Bilhões de pessoas vivem em regiões com estresse hídrico severo." },
-  { icon: Wind, title: "Mudanças climáticas", text: "A emissão de gases de efeito estufa intensifica secas, enchentes e ondas de calor." },
+  { icon: TreePine, img: hero, alt: "Floresta densa coberta por neblina", title: "Desmatamento", text: "Milhões de hectares de florestas são perdidos todos os anos, ameaçando a biodiversidade." },
+  { icon: Factory, img: smoke, alt: "Chaminés industriais soltando fumaça", title: "Poluição do ar", text: "Emissões industriais e veiculares afetam a saúde de bilhões de pessoas." },
+  { icon: Droplets, img: water, alt: "Superfície escura do mar", title: "Crise hídrica", text: "A água potável é finita e cada vez mais escassa em diversas regiões." },
+  { icon: Trash2, img: plastic, alt: "Plástico flutuando no fundo do oceano", title: "Lixo plástico", text: "Cerca de 11 milhões de toneladas de plástico chegam aos oceanos por ano." },
+  { icon: Flame, img: aerial, alt: "Vista aérea de floresta de pinheiros", title: "Aquecimento global", text: "O aumento da temperatura intensifica secas, enchentes e queimadas." },
 ];
 
 const practices = [
@@ -68,6 +72,12 @@ function Index() {
     return section ? initAnimatedCounters(section) : undefined;
   }, []);
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 10);
+    onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
@@ -91,28 +101,28 @@ function Index() {
     <div className="min-h-screen overflow-x-clip bg-background text-foreground">
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground">Pular para o conteúdo</a>
 
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/85 shadow-xs backdrop-blur-md">
+      <header className={`fixed inset-x-0 top-0 z-40 border-b border-deep-foreground/10 bg-deep/75 text-deep-foreground backdrop-blur-[15px] transition-all duration-500 ease-out ${scrolled ? "bg-deep/80 shadow-[0_8px_32px_-8px_rgb(0_0_0/0.45)]" : "shadow-[0_4px_20px_-10px_rgb(0_0_0/0.3)]"}`}>
         <div className="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 sm:px-8 lg:h-22">
           <a href="#inicio" className="flex shrink-0 items-center gap-3" aria-label="EcoViva – início">
             <span className="grid size-11 place-items-center rounded-2xl bg-linear-to-br from-primary to-primary-glow text-primary-foreground shadow-soft lg:size-12"><Leaf className="size-6 lg:size-7" aria-hidden /></span>
-            <span className="font-display text-2xl leading-none font-bold tracking-tight text-primary lg:text-3xl">Eco<span className="text-primary-glow">Viva</span></span>
+            <span className="font-display text-2xl leading-none font-bold tracking-tight text-deep-foreground lg:text-3xl">Eco<span className="text-accent">Viva</span></span>
           </a>
           <nav aria-label="Principal" className="hidden flex-1 items-center justify-end gap-2 lg:flex xl:gap-4">
             <ul className="flex flex-1 items-center justify-evenly">
               {nav.map((n) => (
-                <li key={n.href}><a href={n.href} className="relative px-3 py-2 text-[1.0625rem] font-medium tracking-wide text-foreground/80 transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform hover:text-primary hover:after:scale-x-100 xl:text-lg">{n.label}</a></li>
+                <li key={n.href}><a href={n.href} className="relative px-3 py-2 text-[1.0625rem] font-medium tracking-wide text-deep-foreground/85 transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-accent after:transition-transform hover:text-accent hover:after:scale-x-100 xl:text-lg">{n.label}</a></li>
               ))}
             </ul>
             <a href="#compromisso" className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-primary px-6 text-base font-semibold text-primary-foreground shadow-soft transition hover:-translate-y-0.5 hover:bg-primary/90">Faça parte <ArrowRight className="size-4" aria-hidden /></a>
           </nav>
-          <button className="grid size-11 shrink-0 place-items-center rounded-xl border border-border bg-card text-primary lg:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="menu-movel" onClick={() => setOpen(!open)}>
+          <button className="grid size-11 shrink-0 place-items-center rounded-xl border border-deep-foreground/20 bg-deep-foreground/10 text-deep-foreground lg:hidden" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="menu-movel" onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>
         </div>
         {open && (
-          <nav id="menu-movel" aria-label="Menu móvel" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-border bg-background px-5 pt-2 pb-6 sm:px-8 lg:hidden">
-            <ul className="divide-y divide-border">
-              {nav.map((n) => <li key={n.href}><a href={n.href} onClick={() => setOpen(false)} className="block py-4 text-lg font-medium tracking-wide hover:text-primary">{n.label}</a></li>)}
+          <nav id="menu-movel" aria-label="Menu móvel" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-deep-foreground/10 px-5 pt-2 pb-6 sm:px-8 lg:hidden">
+            <ul className="divide-y divide-deep-foreground/10">
+              {nav.map((n) => <li key={n.href}><a href={n.href} onClick={() => setOpen(false)} className="block py-4 text-lg font-medium tracking-wide hover:text-accent">{n.label}</a></li>)}
             </ul>
             <a href="#compromisso" onClick={() => setOpen(false)} className="mt-4 flex h-13 items-center justify-center gap-2 rounded-full bg-primary text-lg font-semibold text-primary-foreground">Faça parte <ArrowRight className="size-5" aria-hidden /></a>
           </nav>
@@ -123,10 +133,10 @@ function Index() {
         <section id="inicio" className="relative flex min-h-[calc(100svh-9rem)] items-center overflow-hidden">
           <img src={hero} alt="Vista aérea de floresta tropical com rio ao pôr do sol" width={1920} height={1088} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
           <div className="bg-hero-overlay absolute inset-0" />
-          <div className="relative mx-auto w-full max-w-6xl px-5 pt-28 pb-12 text-deep-foreground lg:pt-32">
+          <div className="relative mx-auto w-full max-w-7xl px-5 pt-28 pb-12 text-deep-foreground sm:px-8 lg:pt-32">
             <span className="inline-flex items-center gap-2 rounded-full border border-deep-foreground/30 bg-deep-foreground/10 px-4 py-1.5 text-sm backdrop-blur-sm"><Globe2 className="size-4" aria-hidden /> Movimento pela preservação</span>
-            <h1 className="mt-6 max-w-3xl font-display text-4xl leading-[1.08] font-bold sm:text-5xl md:text-6xl lg:text-7xl">O futuro começa com a <span className="text-accent">preservação</span>.</h1>
-            <p className="mt-6 max-w-3xl text-xl leading-relaxed text-deep-foreground/90 md:text-2xl">Entenda os desafios do nosso planeta, aprenda práticas sustentáveis e transforme pequenas atitudes em grandes mudanças.</p>
+            <h1 className="mt-6 max-w-5xl font-display text-5xl leading-[1.05] font-bold tracking-tight sm:text-6xl md:text-7xl lg:text-8xl">O futuro começa com a <span className="text-accent">preservação</span>.</h1>
+            <p className="mt-7 max-w-4xl text-xl leading-relaxed text-deep-foreground/90 sm:text-2xl lg:text-[1.75rem]">Entenda os desafios do nosso planeta, aprenda práticas sustentáveis e transforme pequenas atitudes em grandes mudanças.</p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="#compromisso" className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-7 py-4 font-semibold text-accent-foreground shadow-soft transition hover:-translate-y-0.5">Assumir meu compromisso <ArrowRight className="size-5" aria-hidden /></a>
               <a href="#problemas" className="inline-flex items-center justify-center rounded-full border border-deep-foreground/40 px-7 py-4 font-semibold transition hover:bg-deep-foreground/10">Conhecer os desafios</a>
@@ -169,35 +179,29 @@ function Index() {
           </div>
         </section>
 
-        <div aria-hidden className="h-20 bg-linear-to-b from-background to-secondary sm:h-28" />
-        <section id="problemas" className="bg-secondary py-24">
+        <div aria-hidden className="h-20 bg-linear-to-b from-background to-deep sm:h-28" />
+        <section id="problemas" className="bg-deep py-24 text-deep-foreground">
           <div className="mx-auto max-w-6xl px-5">
             <div className="max-w-2xl">
-              <p className="text-sm font-semibold tracking-widest text-primary uppercase">Desafios ambientais</p>
-              <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl md:text-5xl">O que ameaça o nosso planeta</h2>
+              <p className="text-sm font-semibold tracking-widest text-accent uppercase">Problemas ambientais</p>
+              <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl md:text-5xl">Os desafios que enfrentamos</h2>
+              <p className="mt-4 text-lg text-deep-foreground/75">Entender o problema é o primeiro passo para resolvê-lo.</p>
             </div>
-            <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
-              <div className="relative overflow-hidden rounded-3xl">
-                <img src={ocean} alt="Praia com lixo plástico acumulado" width={1024} height={1024} loading="lazy" className="size-full min-h-80 object-cover" />
-                <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-deep to-transparent p-6 text-deep-foreground">
-                  <p className="font-display text-2xl font-bold">Cada resíduo conta</p>
-                  <p className="text-sm text-deep-foreground/80">O plástico pode levar até 400 anos para se decompor.</p>
-                </div>
-              </div>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {problems.map(({ icon: I, title, text }) => (
-                  <article key={title} className="rounded-2xl border border-border bg-card p-6 transition hover:-translate-y-1 hover:shadow-soft">
-                    <span className="grid size-12 place-items-center rounded-xl bg-primary/10 text-primary"><I className="size-6" aria-hidden /></span>
-                    <h3 className="mt-4 text-lg font-semibold">{title}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground">{text}</p>
-                  </article>
-                ))}
-              </div>
+            <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:grid-rows-2">
+              {problems.map(({ icon: I, img, alt, title, text }, i) => (
+                <article key={title} className={`group relative isolate flex min-h-72 flex-col justify-end overflow-hidden rounded-3xl p-6 shadow-soft ${i === 0 ? "sm:col-span-2 lg:col-span-1 lg:row-span-2 lg:min-h-[30rem]" : ""}`}>
+                  <img src={img} alt={alt} width={1024} height={1024} loading="lazy" className="absolute inset-0 -z-10 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  <div aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-deep via-deep/55 to-deep/5" />
+                  <I className="size-8 text-accent" aria-hidden />
+                  <h3 className="mt-3 font-display text-2xl font-bold">{title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-deep-foreground/85">{text}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
-        <div aria-hidden className="h-20 bg-linear-to-b from-secondary to-background sm:h-28" />
+        <div aria-hidden className="h-20 bg-linear-to-b from-deep to-background sm:h-28" />
         <section id="praticas" className="mx-auto max-w-6xl px-5 py-24">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-semibold tracking-widest text-primary uppercase">Práticas sustentáveis</p>
