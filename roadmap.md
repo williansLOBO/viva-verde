@@ -1,5 +1,5 @@
-# EcoViva — contadores animados
+# EcoViva — ajuste da navegação Sobre
 
-- [x] Animar as estatísticas existentes uma única vez quando ficarem visíveis.
-- [x] Testar valores finais, visibilidade, acessibilidade e telas diferentes.
-- [x] Atualizar e verificar o ZIP com HTML, CSS, JavaScript e imagens.
+- [x] Fazer o link “Sobre” deixar a seção inteira visível abaixo do menu fixo.
+- [x] Testar o clique no rodapé em computador e celular.
+- [x] Gerar e verificar o ZIP atualizado com HTML, CSS, JavaScript e imagens.

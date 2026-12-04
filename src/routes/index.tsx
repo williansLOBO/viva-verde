@@ -165,7 +165,7 @@ function Index() {
 
         <div aria-hidden className="h-20 bg-linear-to-b from-deep via-deep/40 to-background sm:h-28" />
 
-        <section id="sobre" className="mx-auto grid max-w-6xl items-center gap-12 px-5 pt-8 pb-24 md:grid-cols-2">
+        <section id="sobre" className="mx-auto grid max-w-6xl scroll-mt-24 items-center gap-12 px-5 pt-8 pb-24 md:grid-cols-2 lg:scroll-mt-28">
           <img src={planting} alt="Mãos plantando uma muda de árvore" width={1024} height={1024} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft" />
           <div>
             <p className="text-sm font-semibold tracking-widest text-primary uppercase">Sobre o EcoViva</p>
