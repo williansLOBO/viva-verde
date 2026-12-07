@@ -89,6 +89,19 @@ function Index() {
   const [faq, setFaq] = useState<number | null>(0);
   const [checked, setChecked] = useState<string[]>([]);
   const [sent, setSent] = useState(false);
+  const [pegadaVisivel, setPegadaVisivel] = useState(false);
+  const pegadaRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const section = pegadaRef.current;
+    if (!section || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => setPegadaVisivel(entries.some((entry) => entry.isIntersecting)),
+      { threshold: 0 },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
 
   const score = habits.filter((h) => checked.includes(h.id)).reduce((s, h) => s + h.points, 0);
   const level = score <= 2 ? { t: "Pegada leve", d: "Ótimo! Você já tem hábitos sustentáveis. Continue inspirando outras pessoas." }
@@ -223,7 +236,7 @@ function Index() {
         </section>
 
         <div aria-hidden className="h-20 bg-linear-to-b from-background to-deep sm:h-28" />
-        <section id="pegada" className="bg-deep py-24 text-deep-foreground">
+        <section id="pegada" ref={pegadaRef} className="bg-deep pt-24 pb-32 text-deep-foreground lg:pb-24">
           <div className="mx-auto grid max-w-6xl gap-12 px-5 md:grid-cols-2">
             <div>
               <p className="text-sm font-semibold tracking-widest text-accent uppercase">Teste rápido</p>
@@ -318,6 +331,19 @@ function Index() {
         </div>
         <p className="border-t border-deep-foreground/10 py-6 text-center text-sm text-deep-foreground/60">© 2026 EcoViva. Todos os direitos reservados.</p>
       </footer>
+
+      <div data-pegada-bar aria-hidden className={`fixed inset-x-0 bottom-0 z-30 border-t border-deep-foreground/15 bg-deep/95 px-5 pt-3 pb-4 backdrop-blur-md transition-transform duration-300 ease-out lg:hidden ${pegadaVisivel ? "translate-y-0" : "translate-y-full"}`}>
+        <div className="flex items-center gap-3">
+          <Sprout className="size-5 shrink-0 text-accent" aria-hidden />
+          <div className="min-w-0 flex-1">
+            <p className="font-display text-lg leading-none font-bold text-deep-foreground">{level.t}</p>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-deep-foreground/15">
+              <div className="h-full rounded-full bg-accent transition-all duration-500" style={{ width: `${(score / 9) * 100}%` }} />
+            </div>
+          </div>
+          <span className="shrink-0 text-xs font-medium text-deep-foreground/60">{score} de 9</span>
+        </div>
+      </div>
     </div>
   );
 }
