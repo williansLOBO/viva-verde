@@ -223,13 +223,13 @@ function Index() {
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {practices.map(({ icon: I, title, text }, i) => (
-              <article key={title} className="group rounded-2xl border border-border bg-card p-7 transition hover:border-primary/40 hover:shadow-soft">
+              <article key={title} className="practice-card group">
                 <div className="flex items-center justify-between">
                   <span className="grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground"><I className="size-6" aria-hidden /></span>
-                  <span className="font-display text-3xl font-bold text-border">0{i + 1}</span>
+                  <span className="font-display text-3xl font-bold text-deep-foreground/70">0{i + 1}</span>
                 </div>
-                <h3 className="mt-5 text-lg font-semibold">{title}</h3>
-                <p className="mt-2 text-muted-foreground">{text}</p>
+                <h3 className="mt-auto pt-8 text-lg font-semibold">{title}</h3>
+                <p className="mt-2 text-deep-foreground">{text}</p>
               </article>
             ))}
           </div>

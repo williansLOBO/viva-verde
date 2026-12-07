@@ -167,6 +167,40 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { font-family: var(--font-sans); }
 .statistics-number { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.practice-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 21rem;
+  padding: 1.75rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--deep);
+  color: var(--deep-foreground);
+}
+.practice-card > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms ease;
+}
+.practice-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--deep) 25%, transparent), color-mix(in oklab, var(--deep) 40%, transparent) 35%, color-mix(in oklab, var(--deep) 95%, transparent) 75%);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .practice-card:hover > img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .practice-card > img { transition: none; }
+}
 @utility bg-hero-overlay {
   background: linear-gradient(180deg, color-mix(in oklab, var(--deep) 55%, transparent), color-mix(in oklab, var(--deep) 85%, transparent));
 }
